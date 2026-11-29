@@ -1,0 +1,21 @@
+# Compila las versiones para Google Play y la App Store.
+# Se lanza a mano desde expo.dev (Workflows → Run) o con: npx eas-cli@latest workflow:run tiendas.yml
+# iOS necesita una cuenta de Apple Developer y los certificados creados una vez.
+name: Versiones para las tiendas
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  android:
+    name: Android (Google Play)
+    type: build
+    params:
+      platform: android
+      profile: production
+  ios:
+    name: iOS (App Store)
+    type: build
+    params:
+      platform: ios
+      profile: production

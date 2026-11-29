@@ -1,0 +1,15 @@
+# Compila automáticamente el APK de Android (para instalar y probar)
+# cada vez que se sube un cambio a la rama main de GitHub.
+name: Android APK
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  apk_android:
+    name: APK de Android
+    type: build
+    params:
+      platform: android
+      profile: preview

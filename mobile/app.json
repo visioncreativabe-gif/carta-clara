@@ -2,6 +2,7 @@
   "expo": {
     "name": "Carta Clara",
     "slug": "carta-clara",
+    "owner": "dario9212",
     "scheme": "cartaclara",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -26,7 +27,9 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["CAMERA"],
+      "permissions": [
+        "CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -39,7 +42,10 @@
           "backgroundColor": "#1d3557",
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
-          "dark": { "backgroundColor": "#12161c", "image": "./assets/splash-icon.png" }
+          "dark": {
+            "backgroundColor": "#12161c",
+            "image": "./assets/splash-icon.png"
+          }
         }
       ],
       [
@@ -52,7 +58,10 @@
       "expo-sharing"
     ],
     "extra": {
-      "appUrl": ""
+      "appUrl": "",
+      "eas": {
+        "projectId": "a32f0d46-ce54-46fd-a2d3-5c605dc0ad6d"
+      }
     }
   }
 }

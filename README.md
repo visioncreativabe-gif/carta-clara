@@ -74,7 +74,14 @@ La carpeta `mobile/` es la app nativa, hecha con Expo SDK 58. Lleva Carta Clara 
 
 Cuando la web esté publicada en Vercel, pon su dirección en `mobile/app.json` → `"extra": { "appUrl": "https://tu-app.vercel.app" }`.
 
-### Compilar desde GitHub (sin instalar nada)
+### Compilación automática (Expo + GitHub)
+
+El repositorio está conectado al proyecto de Expo `@dario9212/carta-clara`, con base directory `mobile`.
+
+- **Cada cambio que se sube a `main`** compila solo un **APK de Android** para instalar y probar (`mobile/.eas/workflows/android-apk.yml`). Lo verás en expo.dev → proyecto → **Workflows**.
+- **Versiones para las tiendas** (Google Play + App Store): en expo.dev → **Workflows** → *Versiones para las tiendas* → **Run** (`mobile/.eas/workflows/tiendas.yml`).
+
+### Compilar con GitHub Actions (alternativa)
 
 1. Crea una cuenta gratis en [expo.dev](https://expo.dev).
 2. En expo.dev ve a **Account settings → Access tokens → Create token** y copia el token.
