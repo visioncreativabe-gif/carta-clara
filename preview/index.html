@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carta Clara · Vista previa</title>
+  <meta name="description" content="Haz una foto a una carta del banco, del ayuntamiento, del seguro o del colegio y Carta Clara te explica en palabras sencillas qué es, qué tienes que hacer y la fecha límite. Te avisa antes de que venza.">
+  <meta name="theme-color" content="#1d3557">
+  <meta property="og:title" content="Carta Clara · Entiende cualquier carta en segundos">
+  <meta property="og:description" content="Foto de la carta → qué es, qué hacer y para cuándo. En tu idioma.">
+  <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFkMzU1NyIvPgogIDxyZWN0IHg9Ijk2IiB5PSIxNTAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMjIwIiByeD0iMjgiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTEwIDE3MCAyNTYgMjgwIDQwMiAxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkMzU1NyIgc3Ryb2tlLXdpZHRoPSIyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMzY4IiByPSI3MCIgZmlsbD0iIzJhOWQ4ZiIvPgogIDxwYXRoIGQ9Ik0zNjAgMzY4bDIyIDIyIDQyLTQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFkMzU1NyIvPgogIDxyZWN0IHg9Ijk2IiB5PSIxNTAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMjIwIiByeD0iMjgiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTEwIDE3MCAyNTYgMjgwIDQwMiAxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkMzU1NyIgc3Ryb2tlLXdpZHRoPSIyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMzY4IiByPSI3MCIgZmlsbD0iIzJhOWQ4ZiIvPgogIDxwYXRoIGQ9Ik0zNjAgMzY4bDIyIDIyIDQyLTQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
+  <style>
+:root {
+  --azul: #1d3557;
+  --azul-claro: #e8eef6;
+  --acento: #2a9d8f;
+  --texto: #1b1f24;
+  --muted: #5d6673;
+  --fondo: #f6f7f9;
+  --tarjeta: #ffffff;
+  --borde: #dde2e8;
+  --alta: #c0392b;
+  --media: #d68910;
+  --baja: #2e86c1;
+  --ninguna: #7f8c8d;
+  --radio: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --texto: #eef1f5; --muted: #a3acb8; --fondo: #12161c; --tarjeta: #1c222b;
+    --borde: #2c3440; --azul-claro: #1f2a3a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto); background: var(--fondo);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+.top {
+  position: sticky; top: 0; z-index: 5; background: var(--azul); color: #fff;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 8px 0; }
+h2 { font-size: 21px; margin: 8px 0 12px; }
+h2.sec { font-size: 17px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 28px; }
+h3 { font-size: 17px; margin: 18px 0 6px; }
+.muted { color: var(--muted); font-size: 15px; }
+.hero { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px 18px; }
+.hero p { color: var(--muted); margin: 0 0 18px; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 48px; padding: 10px 16px; margin: 8px 0;
+  font: inherit; font-weight: 600; color: var(--texto);
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; cursor: pointer;
+}
+.btn:active { transform: scale(.99); }
+.btn.primary { background: var(--azul); color: #fff; border-color: var(--azul); }
+.btn.big { min-height: 60px; font-size: 19px; }
+.btn.peligro { color: var(--alta); }
+.btn.peque { width: auto; min-height: 38px; padding: 6px 12px; font-size: 15px; margin: 4px 4px 4px 0; display: inline-flex; }
+.link { background: none; border: 0; color: var(--acento); font: inherit; font-weight: 600; padding: 6px 0; cursor: pointer; }
+.fila { display: flex; gap: 10px; }
+.fila .btn { flex: 1; }
+
+.campo { display: block; margin: 14px 0; font-weight: 600; }
+select, input[type=search], textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit;
+  color: var(--texto); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px;
+}
+hr { border: 0; border-top: 1px solid var(--borde); margin: 20px 0; }
+
+.miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 12px 0; }
+.mini { position: relative; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; border: 1px solid var(--borde); background: var(--tarjeta); display: grid; place-items: center; font-size: 34px; }
+.mini img { width: 100%; height: 100%; object-fit: cover; }
+.mini button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+
+.centro { text-align: center; padding-top: 80px; }
+.spinner { width: 54px; height: 54px; margin: 0 auto 18px; border: 5px solid var(--azul-claro); border-top-color: var(--azul); border-radius: 50%; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.lista { display: grid; gap: 10px; }
+.item {
+  display: flex; gap: 12px; align-items: center; text-align: left; width: 100%;
+  padding: 14px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio);
+  font: inherit; color: inherit; cursor: pointer;
+}
+.item .ico { font-size: 28px; }
+.item .t { font-weight: 700; }
+.item .s { font-size: 14px; color: var(--muted); }
+.item .der { margin-left: auto; text-align: right; font-size: 14px; white-space: nowrap; }
+.item.hecha { opacity: .6; }
+.vacio { text-align: center; color: var(--muted); padding: 24px 8px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #fff; }
+.u-alta { background: var(--alta); } .u-media { background: var(--media); }
+.u-baja { background: var(--baja); } .u-ninguna { background: var(--ninguna); }
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; margin: 12px 0; }
+.tarjeta.plazo { border-left: 5px solid var(--media); }
+.tarjeta.plazo.vencida { border-left-color: var(--alta); }
+.tarjeta.aviso { border-left: 5px solid var(--alta); background: #fdecea; color: #611a15; }
+.dato { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--borde); }
+.dato:last-child { border: 0; }
+.dato b { color: var(--muted); font-weight: 600; }
+.dato span { text-align: right; word-break: break-word; }
+.pasos { list-style: none; padding: 0; margin: 0; }
+.pasos li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+.pasos input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.pasos li.ok span { text-decoration: line-through; color: var(--muted); }
+details summary { cursor: pointer; font-weight: 600; }
+pre.original { white-space: pre-wrap; font: 14px/1.5 ui-monospace, monospace; background: var(--fondo); padding: 12px; border-radius: 10px; max-height: 320px; overflow: auto; }
+.respuesta { background: var(--azul-claro); padding: 12px; border-radius: 10px; margin-top: 10px; white-space: pre-wrap; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+.chip { flex: none; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-size: 15px; cursor: pointer; }
+.chip.on { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+.privacidad { margin-top: 24px; }
+
+.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; display: flex;
+  background: var(--tarjeta); border-top: 1px solid var(--borde);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 10px; border: 0; background: none; font: inherit; font-size: 20px; color: var(--muted); cursor: pointer; }
+.tabs button span { font-size: 12px; font-weight: 600; }
+.tabs button.activa { color: var(--azul); }
+@media (prefers-color-scheme: dark) { .tabs button.activa { color: #8fb8ff; } }
+
+#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 15px; z-index: 10; max-width: 90vw; text-align: center; }
+
+
+.tira-demo{font-size:12px;font-weight:600;opacity:.8;margin-top:2px}
+.ej-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ej{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;padding:14px;text-align:left;
+  background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);font:inherit;color:inherit;cursor:pointer}
+.ej:hover{border-color:var(--azul)}
+.ej:focus-visible,.btn:focus-visible,.item:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.ej-ico{font-size:26px}.ej small{color:var(--muted);font-size:14px}
+.ejemplos .muted{margin-top:10px}
+:root[data-theme=dark]{--texto:#eef1f5;--muted:#a3acb8;--fondo:#12161c;--tarjeta:#1c222b;--borde:#2c3440;--azul-claro:#1f2a3a}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFkMzU1NyIvPgogIDxyZWN0IHg9Ijk2IiB5PSIxNTAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMjIwIiByeD0iMjgiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTEwIDE3MCAyNTYgMjgwIDQwMiAxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkMzU1NyIgc3Ryb2tlLXdpZHRoPSIyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMzY4IiByPSI3MCIgZmlsbD0iIzJhOWQ4ZiIvPgogIDxwYXRoIGQ9Ik0zNjAgMzY4bDIyIDIyIDQyLTQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="30" height="30"><span>Carta Clara</span></div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="v-inicio" class="view">
+      <div class="hero">
+        <h1>¿Te ha llegado una carta?</h1>
+        <p>Hazle una foto y te explico qué es, qué tienes que hacer y para cuándo. En tu idioma.</p>
+        <label class="btn big primary">
+          <input id="in-camara" type="file" accept="image/*" capture="environment" hidden>
+          📷 Hacer foto
+        </label>
+        <label class="btn big">
+          <input id="in-archivo" type="file" accept="image/*,application/pdf" multiple hidden>
+          📄 Subir foto o PDF
+        </label>
+      </div>
+      <h2 class="sec">Próximos plazos</h2>
+      <div id="lista-plazos" class="lista"></div>
+    </section>
+
+    <!-- VISTA PREVIA -->
+    <section id="v-previa" class="view" hidden>
+      <h2>Revisa las páginas</h2>
+      <p class="muted">Que se lea bien el texto. Puedes añadir más páginas de la misma carta.</p>
+      <div id="miniaturas" class="miniaturas"></div>
+      <label class="btn">
+        <input id="in-mas" type="file" accept="image/*,application/pdf" capture="environment" hidden>
+        ➕ Añadir página
+      </label>
+      <label class="campo">Explícamela en
+        <select id="sel-idioma-carta"></select>
+      </label>
+      <div class="fila">
+        <button id="btn-cancelar" class="btn">Cancelar</button>
+        <button id="btn-explicar" class="btn primary">✨ Explicar carta</button>
+      </div>
+    </section>
+
+    <!-- CARGANDO -->
+    <section id="v-cargando" class="view centro" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="txt-cargando">Leyendo tu carta…</p>
+    </section>
+
+    <!-- DETALLE -->
+    <section id="v-detalle" class="view" hidden>
+      <button id="btn-volver" class="link">← Volver</button>
+      <div id="detalle"></div>
+    </section>
+
+    <!-- MIS CARTAS -->
+    <section id="v-cartas" class="view" hidden>
+      <h2>Mis cartas</h2>
+      <input id="buscar" type="search" placeholder="Buscar por nombre, remitente o referencia…" aria-label="Buscar cartas">
+      <div id="filtros" class="chips"></div>
+      <div id="lista-cartas" class="lista"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="v-ajustes" class="view" hidden>
+      <h2>Ajustes</h2>
+      <label class="campo">Idioma de las explicaciones
+        <select id="sel-idioma"></select>
+      </label>
+      <label class="campo">Avisarme antes del plazo
+        <select id="sel-aviso">
+          <option value="1">1 día antes</option>
+          <option value="3">3 días antes</option>
+          <option value="7">7 días antes</option>
+        </select>
+      </label>
+      <button id="btn-notif" class="btn">🔔 Activar avisos</button>
+      <hr>
+      <button id="btn-exportar" class="btn">⬇️ Exportar copia de seguridad</button>
+      <label class="btn">
+        <input id="in-importar" type="file" accept="application/json" hidden>
+        ⬆️ Importar copia
+      </label>
+      <button id="btn-borrar-todo" class="btn peligro">🗑️ Borrar todas las cartas</button>
+      <div class="privacidad">
+        <h3>Tu privacidad</h3>
+        <p>Tus cartas se guardan solo en este dispositivo. Para explicarlas, la imagen se envía de forma segura a nuestro servicio de IA, se procesa y no se guarda allí.</p>
+        <p class="muted">Carta Clara te ayuda a entender documentos, pero no sustituye a un abogado, gestor o asesor.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navegación">
+    <button data-v="v-inicio" class="activa">🏠<span>Inicio</span></button>
+    <button data-v="v-cartas">🗂️<span>Mis cartas</span></button>
+    <button data-v="v-ajustes">⚙️<span>Ajustes</span></button>
+  </nav>
+
+  <div id="toast" role="status" hidden></div>
+  <script>
+// Vista previa de Carta Clara: simula el servidor con cartas de ejemplo,
+// para enseñar la app sin clave de API. Solo se usa en la versión de demostración.
+(() => {
+  const dia = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const dmy = (iso) => iso.split("-").reverse().join("/");
+
+  const EJEMPLOS = {
+    agua: {
+      icono: "💡", nombre: "Factura del agua", nota: "en neerlandés",
+      membrete: "Waterbedrijf Kust (voorbeeld)", color: "#1b6fa8",
+      lineas: () => ["Factuur nr. 2026-448812", "Periode: 01/09/2026 – 30/11/2026", "", "Geachte klant,", "",
+        "Te betalen bedrag: € 86,40", `Vervaldatum: ${dmy(dia(12))}`, "Gestructureerde mededeling:", "+++123/4567/89012+++", "",
+        "Indien u een domiciliëring heeft,", "hoeft u niets te doen.", "", "Klantendienst: 078 00 00 00"],
+      resultado: () => ({
+        titulo: "Factura del agua – 4.º trimestre", categoria: "suministros", remitente: "Waterbedrijf Kust (ejemplo)",
+        idioma_original: "neerlandés", urgencia: "media", fecha_limite: dia(12), que_es_la_fecha: "Último día para pagar sin recargo",
+        resumen: "Es la factura del agua de los últimos tres meses. Tienes que pagar 86,40 €. Si tienes domiciliación bancaria, se cobra sola y no tienes que hacer nada.",
+        importe: "86,40 €", referencia: "+++123/4567/89012+++", contacto: "Atención al cliente: 078 00 00 00",
+        pasos: ["Mira si tienes domiciliación bancaria (en la carta pone «domiciliëring»).", "Si no la tienes, paga 86,40 € por transferencia con la referencia +++123/4567/89012+++.", "Guarda el justificante de pago."],
+        palabras_dificiles: [{ palabra: "Vervaldatum", significado: "Fecha límite para pagar." }, { palabra: "Gestructureerde mededeling", significado: "Código que pones en la transferencia para que sepan que el pago es tuyo." }],
+      }),
+    },
+    colegio: {
+      icono: "🎒", nombre: "Excursión del colegio", nota: "en francés",
+      membrete: "École Les Dunes (exemple)", color: "#2a9d8f",
+      lineas: () => ["Objet : Excursion au Musée des Sciences", "", "Chers parents,", "",
+        `La classe de 3e année visitera le musée le ${dmy(dia(14))}.`, "Départ 8h30, retour vers 16h00.", "",
+        "Merci de rendre l'autorisation parentale signée", `et de verser 12 € avant le ${dmy(dia(5))}`, "sur le compte de l'école,",
+        "communication : nom de l'enfant + « Excursion ».", "", "Prévoir un pique-nique et une gourde.", "", "La direction"],
+      resultado: () => ({
+        titulo: "Excursión escolar: autorización y pago", categoria: "colegio", remitente: "École Les Dunes (ejemplo)",
+        idioma_original: "francés", urgencia: "media", fecha_limite: dia(5), que_es_la_fecha: "Entregar la autorización firmada y pagar",
+        resumen: `La clase de tu hijo va de excursión a un museo de ciencias el ${dmy(dia(14))}. El colegio necesita tu permiso firmado y 12 € antes del ${dmy(dia(5))}.`,
+        importe: "12 €", referencia: "Nombre del niño + «Excursion»", contacto: "Dirección del colegio",
+        pasos: ["Firma la autorización (autorisation parentale) y métela en la mochila.", "Paga 12 € a la cuenta del colegio poniendo el nombre del niño + «Excursion».", "El día de la excursión: comida para llevar y botella de agua. Salida 8:30, vuelta 16:00."],
+        palabras_dificiles: [{ palabra: "Autorisation parentale", significado: "Permiso firmado por los padres." }, { palabra: "Communication", significado: "El texto que escribes en la transferencia." }, { palabra: "Pique-nique", significado: "Comida para llevar." }],
+      }),
+    },
+    multa: {
+      icono: "🚓", nombre: "Multa de tráfico", nota: "en neerlandés",
+      membrete: "Verkeersboetes (voorbeeld)", color: "#c0392b",
+      lineas: () => ["Onmiddellijke inning – snelheidsovertreding", "", "Vastgesteld op: N34, De Haan", "Toegelaten snelheid: 50 km/u", "Gemeten snelheid: 63 km/u", "",
+        "Te betalen bedrag: € 53,00", `Betalen binnen 15 dagen: vóór ${dmy(dia(9))}`, "", "Was u niet de bestuurder? Vul dan het", "formulier 'identificatie bestuurder' in.", "",
+        "Bij niet-betaling volgt een", "procedure bij de rechtbank."],
+      resultado: () => ({
+        titulo: "Multa por exceso de velocidad", categoria: "multa", remitente: "Servicio de multas de tráfico (ejemplo)",
+        idioma_original: "neerlandés", urgencia: "alta", fecha_limite: dia(9), que_es_la_fecha: "Último día para pagar sin ir a juicio",
+        resumen: "Te han multado por ir a 63 km/h donde el límite era 50 km/h. Si pagas 53 € a tiempo, el asunto se cierra. Si no pagas, puede acabar en el juzgado y costar más.",
+        importe: "53,00 €", referencia: "La que aparece en el formulario de pago", contacto: null,
+        pasos: ["Si conducías tú: paga 53 € antes de la fecha límite con la referencia de la carta.", "Si conducía otra persona: rellena el formulario de identificación del conductor.", "Guarda el justificante de pago."],
+        palabras_dificiles: [{ palabra: "Onmiddellijke inning", significado: "Propuesta de pago: si pagas, se acaba el caso." }, { palabra: "Bestuurder", significado: "Quien conducía el coche." }, { palabra: "Rechtbank", significado: "Juzgado." }],
+      }),
+    },
+    estafa: {
+      icono: "⚠️", nombre: "Paquete «retenido»", nota: "posible estafa",
+      membrete: "Aviso de entrega", color: "#7f8c8d",
+      lineas: () => ["Estimado cliente:", "", "Su paquete está RETENIDO en aduanas.", "Para liberarlo debe pagar 2,99 €", "de gastos de envío en las próximas 24 h.", "",
+        "Pague aquí: paquete-retenido.example/pago", "", "Si no paga, el paquete será devuelto.", "", "Departamento de Envíos"],
+      resultado: () => ({
+        titulo: "Aviso de paquete retenido", categoria: "compras", remitente: "Desconocido (se hace pasar por empresa de envíos)",
+        idioma_original: "español", urgencia: "baja", fecha_limite: null, que_es_la_fecha: null,
+        resumen: "Dice que tienes un paquete retenido y que pagues 2,99 € en un enlace para recibirlo. Tiene todas las señales de una estafa.",
+        aviso: "No pagues ni abras el enlace. Pide una cantidad pequeña por una web que no es oficial, no dice tu nombre ni un número de seguimiento real y te mete prisa (24 h). Así intentan robar los datos de tu tarjeta.",
+        importe: "2,99 € (no pagar)", referencia: null, contacto: null,
+        pasos: ["No abras el enlace ni metas los datos de tu tarjeta.", "Si esperas un paquete, búscalo en la web oficial del transportista escribiendo tú la dirección.", "Borra el mensaje. Si ya pagaste, llama a tu banco para bloquear la tarjeta."],
+        palabras_dificiles: [],
+      }),
+    },
+  };
+
+  const RESPUESTAS = [
+    [/tarde|retraso|late|no pago|no pag/i, "Si pagas después de la fecha límite, lo normal es que te cobren un recargo y te manden un recordatorio. Si ves que no llegas, llama al contacto de la carta antes de que venza y pregunta si puedes pagar a plazos."],
+    [/plazo|cuotas|fraccion/i, "La carta no habla de pagar a plazos, pero muchas empresas lo aceptan si lo pides antes de la fecha límite. Llama al contacto que aparece en la carta."],
+    [/firma|firmar/i, "Firma donde pone «signature» o «handtekening», normalmente al final de la hoja, y pon la fecha de hoy."],
+  ];
+
+  let elegido = null;
+  const resp = (obj) => new Response(JSON.stringify(obj), { status: 200, headers: { "content-type": "application/json" } });
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fetchReal = window.fetch.bind(window);
+
+  window.fetch = async (url, opts = {}) => {
+    if (!String(url).includes("/api/explicar")) return fetchReal(url, opts);
+    const body = JSON.parse(opts.body || "{}");
+    if (body.modo === "preguntar") {
+      await espera(900);
+      const hit = RESPUESTAS.find(([re]) => re.test(body.pregunta || ""));
+      return resp({ respuesta: hit ? hit[1] : "En la versión real te respondo según el texto exacto de tu carta. En esta vista previa solo hay algunas respuestas de ejemplo: prueba con «¿Qué pasa si pago tarde?»." });
+    }
+    await espera(2600);
+    const ej = EJEMPLOS[elegido] || EJEMPLOS.agua;
+    elegido = null;
+    const r = ej.resultado();
+    return resp({ demo: true, aviso: null, texto_original: ej.lineas().join("\n"), ...r });
+  };
+
+  // El visor de la vista previa no permite diálogos ni descargas.
+  window.confirm = () => true;
+  const avisar = (msg) => { const t = document.getElementById("toast"); if (t) { t.textContent = msg; t.hidden = false; setTimeout(() => (t.hidden = true), 3200); } };
+  const clickOrig = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (this.download) return avisar("En la app instalada esto se descarga. En la vista previa está desactivado.");
+    return clickOrig.call(this);
+  };
+
+  // Dibuja la carta de ejemplo como si fuera una foto.
+  function dibujarCarta(ej) {
+    const c = document.createElement("canvas"); c.width = 900; c.height = 1200;
+    const g = c.getContext("2d");
+    g.fillStyle = "#e9e4da"; g.fillRect(0, 0, 900, 1200);
+    g.save(); g.translate(450, 600); g.rotate(-0.012); g.translate(-450, -600);
+    g.shadowColor = "rgba(0,0,0,.25)"; g.shadowBlur = 24; g.shadowOffsetY = 8;
+    g.fillStyle = "#fffefb"; g.fillRect(60, 50, 780, 1100); g.shadowColor = "transparent";
+    g.fillStyle = ej.color; g.fillRect(60, 50, 780, 14);
+    g.fillStyle = ej.color; g.font = "bold 34px Georgia, serif"; g.fillText(ej.membrete, 110, 150);
+    g.fillStyle = "#555"; g.font = "20px Arial, sans-serif"; g.fillText(`${dmy(dia(0))}`, 640, 210);
+    g.fillStyle = "#222"; g.font = "25px Arial, sans-serif";
+    ej.lineas().forEach((l, i) => g.fillText(l, 110, 290 + i * 44));
+    g.restore();
+    return new Promise((ok) => c.toBlob((b) => ok(new File([b], "carta.jpg", { type: "image/jpeg" })), "image/jpeg", 0.9));
+  }
+
+  async function probar(clave) {
+    elegido = clave;
+    const file = await dibujarCarta(EJEMPLOS[clave]);
+    const dt = new DataTransfer(); dt.items.add(file);
+    const input = document.getElementById("in-archivo");
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (let i = 0; i < 40 && document.getElementById("v-previa").hidden; i++) await espera(50);
+    await espera(700);
+    document.getElementById("btn-explicar").click();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const hero = document.querySelector("#v-inicio .hero");
+    const caja = document.createElement("div");
+    caja.className = "ejemplos";
+    caja.innerHTML = `
+      <h2 class="sec">Prueba con una carta de ejemplo</h2>
+      <div class="ej-grid">
+        ${Object.entries(EJEMPLOS).map(([k, e]) => `
+          <button class="ej" data-k="${k}"><span class="ej-ico">${e.icono}</span><b>${e.nombre}</b><small>${e.nota}</small></button>`).join("")}
+      </div>
+      <p class="muted">Vista previa: la app lee estas cartas de ejemplo. Con la IA conectada lee cualquier carta real.</p>`;
+    hero.after(caja);
+    caja.querySelectorAll(".ej").forEach((b) => b.addEventListener("click", () => probar(b.dataset.k)));
+
+    const tira = document.createElement("div");
+    tira.className = "tira-demo";
+    tira.textContent = "Vista previa · modo demostración";
+    document.querySelector(".top").appendChild(tira);
+  });
+})();
+
+</script>
+<script type="module">
+// Carta Clara — lógica de la app (sin dependencias)
+
+const IDIOMAS = { es: "Español", en: "English", nl: "Nederlands", fr: "Français", de: "Deutsch", pt: "Português" };
+const CATEGORIAS = {
+  banco: "🏦 Banco", impuestos: "🧾 Impuestos", ayuntamiento: "🏛️ Ayuntamiento", salud: "🩺 Salud",
+  colegio: "🎒 Colegio", trabajo: "💼 Trabajo", vivienda: "🏠 Vivienda", seguro: "🛡️ Seguro",
+  multa: "🚓 Multa", suministros: "💡 Luz, agua, gas", compras: "🛒 Compras", otros: "📄 Otros",
+};
+const URGENCIA = { alta: "Urgente", media: "Importante", baja: "Poco urgente", ninguna: "Solo informativa" };
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- Ajustes ----------
+const ajustes = {
+  get idioma() { return localStorage.getItem("cc_idioma") || (IDIOMAS[navigator.language?.slice(0, 2)] ? navigator.language.slice(0, 2) : "es"); },
+  set idioma(v) { localStorage.setItem("cc_idioma", v); },
+  get aviso() { return Number(localStorage.getItem("cc_aviso") || 3); },
+  set aviso(v) { localStorage.setItem("cc_aviso", v); },
+};
+
+// ---------- Base de datos local (IndexedDB) ----------
+const db = {
+  _db: null,
+  abrir() {
+    if (this._db) return Promise.resolve(this._db);
+    return new Promise((ok, mal) => {
+      const r = indexedDB.open("carta-clara", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("cartas", { keyPath: "id" });
+      r.onsuccess = () => ok((this._db = r.result));
+      r.onerror = () => mal(r.error);
+    });
+  },
+  async tx(modo, fn) {
+    const d = await this.abrir();
+    return new Promise((ok, mal) => {
+      const t = d.transaction("cartas", modo);
+      const res = fn(t.objectStore("cartas"));
+      t.oncomplete = () => ok(res?.result ?? res);
+      t.onerror = () => mal(t.error);
+    });
+  },
+  // Si el navegador bloquea IndexedDB (modo privado, visores incrustados), se guarda en memoria.
+  _mem: null,
+  async usar(fnIdb, fnMem) {
+    if (!this._mem) {
+      try { return await fnIdb(); } catch { this._mem = new Map(); }
+    }
+    return fnMem(this._mem);
+  },
+  todas() { return this.usar(() => this.tx("readonly", (s) => s.getAll()), (m) => [...m.values()]); },
+  guardar(c) { return this.usar(() => this.tx("readwrite", (s) => s.put(c)), (m) => m.set(c.id, c)); },
+  borrar(id) { return this.usar(() => this.tx("readwrite", (s) => s.delete(id)), (m) => m.delete(id)); },
+  vaciar() { return this.usar(() => this.tx("readwrite", (s) => s.clear()), (m) => m.clear()); },
+};
+
+// ---------- Utilidades ----------
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2800);
+}
+
+function diasHasta(fecha) {
+  if (!fecha) return null;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return Math.round((new Date(fecha + "T00:00:00") - hoy) / 864e5);
+}
+function textoDias(d) {
+  if (d === null) return "";
+  if (d < 0) return `Venció hace ${-d} día${d === -1 ? "" : "s"}`;
+  if (d === 0) return "¡Vence hoy!";
+  if (d === 1) return "Vence mañana";
+  return `Quedan ${d} días`;
+}
+function fechaBonita(f) {
+  return f ? new Date(f + "T00:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+}
+
+function leerArchivo(file) {
+  return new Promise((ok, mal) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result);
+    r.onerror = () => mal(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
+// Reduce la foto a un tamaño razonable para que suba rápido y ocupe poco.
+async function comprimir(file, max = 1600, calidad = 0.8) {
+  const url = await leerArchivo(file);
+  const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", calidad);
+}
+
+// ---------- Navegación ----------
+function ver(id) {
+  document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== id));
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("activa", b.dataset.v === id));
+  window.scrollTo(0, 0);
+  if (id === "v-inicio") pintarPlazos();
+  if (id === "v-cartas") pintarCartas();
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => ver(b.dataset.v)));
+
+// ---------- Captura de páginas ----------
+let paginas = []; // { tipo, dataUrl }
+
+async function anadirArchivos(files) {
+  for (const f of files) {
+    try {
+      if (f.type === "application/pdf") {
+        if (f.size > 3.5 * 1024 * 1024) { toast("El PDF es demasiado grande (máx. 3,5 MB)"); continue; }
+        paginas.push({ tipo: "application/pdf", dataUrl: await leerArchivo(f), nombre: f.name });
+      } else if (f.type.startsWith("image/")) {
+        paginas.push({ tipo: "image/jpeg", dataUrl: await comprimir(f) });
+      }
+    } catch { toast("No he podido abrir ese archivo"); }
+  }
+  if (paginas.length > 6) { paginas = paginas.slice(0, 6); toast("Máximo 6 páginas por carta"); }
+  if (paginas.length) { pintarMiniaturas(); ver("v-previa"); }
+}
+
+function pintarMiniaturas() {
+  $("#miniaturas").innerHTML = paginas.map((p, i) => `
+    <div class="mini">
+      ${p.tipo === "application/pdf" ? `<span title="${esc(p.nombre)}">📄</span>` : `<img src="${p.dataUrl}" alt="Página ${i + 1}">`}
+      <button data-i="${i}" aria-label="Quitar página">✕</button>
+    </div>`).join("");
+  $("#miniaturas").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    paginas.splice(Number(b.dataset.i), 1);
+    paginas.length ? pintarMiniaturas() : ver("v-inicio");
+  }));
+}
+
+["#in-camara", "#in-archivo", "#in-mas"].forEach((s) => $(s).addEventListener("change", (e) => {
+  anadirArchivos([...e.target.files]); e.target.value = "";
+}));
+$("#btn-cancelar").addEventListener("click", () => { paginas = []; ver("v-inicio"); });
+
+// ---------- Explicar ----------
+const FRASES = ["Leyendo tu carta…", "Buscando fechas y plazos…", "Traduciendo a palabras sencillas…", "Casi listo…"];
+
+$("#btn-explicar").addEventListener("click", async () => {
+  if (!paginas.length) return;
+  const idioma = $("#sel-idioma-carta").value;
+  ver("v-cargando");
+  let f = 0; const intervalo = setInterval(() => ($("#txt-cargando").textContent = FRASES[++f % FRASES.length]), 2500);
+  try {
+    const r = await fetch("/api/explicar", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        modo: "explicar", idioma,
+        archivos: paginas.map((p) => ({ tipo: p.tipo, datos: p.dataUrl.split(",")[1] })),
+      }),
+    });
+    const res = await r.json();
+    if (!r.ok) throw new Error(res.error || "Error");
+    const carta = {
+      id: crypto.randomUUID(),
+      creada: new Date().toISOString(),
+      idioma,
+      paginas: paginas.map((p) => (p.tipo === "application/pdf" ? { tipo: p.tipo, nombre: p.nombre } : { tipo: p.tipo, dataUrl: p.dataUrl })),
+      resultado: res,
+      pasosHechos: (res.pasos || []).map(() => false),
+      hecha: false,
+    };
+    await db.guardar(carta);
+    paginas = [];
+    abrirCarta(carta);
+  } catch (e) {
+    toast(e.message || "Algo ha fallado. Inténtalo de nuevo.");
+    ver("v-previa");
+  } finally { clearInterval(intervalo); }
+});
+
+// ---------- Detalle ----------
+let actual = null;
+
+function abrirCarta(c) {
+  actual = c;
+  const r = c.resultado || {};
+  const d = diasHasta(r.fecha_limite);
+  const datos = [
+    ["Remitente", r.remitente], ["Importe", r.importe], ["Referencia", r.referencia],
+    ["Contacto", r.contacto], ["Idioma original", r.idioma_original],
+  ].filter(([, v]) => v);
+
+  $("#detalle").innerHTML = `
+    ${r.demo ? `<div class="tarjeta muted">Modo demostración: esta es una carta de ejemplo.</div>` : ""}
+    <p><span class="badge u-${esc(r.urgencia || "ninguna")}">${esc(URGENCIA[r.urgencia] || "Informativa")}</span>
+       <span class="muted"> ${esc(CATEGORIAS[r.categoria] || CATEGORIAS.otros)}</span></p>
+    <h1>${esc(r.titulo || "Carta")}</h1>
+    ${r.aviso ? `<div class="tarjeta aviso"><b>⚠️ Cuidado:</b> ${esc(r.aviso)}</div>` : ""}
+    <div class="tarjeta"><h3 style="margin-top:0">¿Qué es?</h3><p style="margin:0">${esc(r.resumen)}</p></div>
+
+    ${r.fecha_limite ? `
+    <div class="tarjeta plazo ${d < 0 ? "vencida" : ""}">
+      <h3 style="margin-top:0">📅 ${esc(textoDias(d))}</h3>
+      <p style="margin:0 0 8px">${esc(r.que_es_la_fecha || "Fecha límite")}: <b>${esc(fechaBonita(r.fecha_limite))}</b></p>
+      <button id="btn-ics" class="btn peque">➕ Añadir a mi calendario</button>
+    </div>` : ""}
+
+    ${(r.pasos || []).length ? `
+    <div class="tarjeta"><h3 style="margin-top:0">✅ Qué tienes que hacer</h3>
+      <ul class="pasos">${r.pasos.map((p, i) => `
+        <li class="${c.pasosHechos[i] ? "ok" : ""}"><input type="checkbox" data-i="${i}" ${c.pasosHechos[i] ? "checked" : ""} aria-label="Hecho"><span>${esc(p)}</span></li>`).join("")}
+      </ul></div>` : ""}
+
+    ${datos.length ? `<div class="tarjeta">${datos.map(([k, v]) => `<div class="dato"><b>${k}</b><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
+
+    ${(r.palabras_dificiles || []).length ? `
+    <div class="tarjeta"><h3 style="margin-top:0">📖 Palabras difíciles</h3>
+      ${r.palabras_dificiles.map((p) => `<p style="margin:6px 0"><b>${esc(p.palabra)}</b>: ${esc(p.significado)}</p>`).join("")}
+    </div>` : ""}
+
+    <div class="tarjeta"><h3 style="margin-top:0">💬 Pregunta sobre esta carta</h3>
+      <textarea id="pregunta" rows="2" placeholder="Ej.: ¿Qué pasa si pago tarde?"></textarea>
+      <button id="btn-preguntar" class="btn primary">Preguntar</button>
+      <div id="respuesta"></div>
+    </div>
+
+    <details class="tarjeta"><summary>Ver la carta original</summary>
+      ${c.paginas.map((p) => (p.dataUrl ? `<img src="${p.dataUrl}" alt="Página de la carta" style="width:100%;border-radius:10px;margin-top:10px">` : `<p>📄 ${esc(p.nombre || "PDF")}</p>`)).join("")}
+      ${r.texto_original ? `<h3>Texto</h3><pre class="original">${esc(r.texto_original)}</pre>` : ""}
+    </details>
+
+    <button id="btn-hecha" class="btn ${c.hecha ? "" : "primary"}">${c.hecha ? "↩️ Marcar como pendiente" : "✔️ Ya está resuelta"}</button>
+    <button id="btn-borrar" class="btn peligro">🗑️ Borrar carta</button>
+    <p class="muted">Guardada el ${new Date(c.creada).toLocaleDateString("es-ES")}. Carta Clara te ayuda a entender, pero no sustituye a un profesional.</p>
+  `;
+
+  $("#detalle").querySelectorAll(".pasos input").forEach((cb) => cb.addEventListener("change", async () => {
+    c.pasosHechos[cb.dataset.i] = cb.checked;
+    cb.closest("li").classList.toggle("ok", cb.checked);
+    if (c.pasosHechos.length && c.pasosHechos.every(Boolean) && !c.hecha) { c.hecha = true; toast("¡Todo hecho! Carta resuelta 🎉"); }
+    await db.guardar(c);
+  }));
+  $("#btn-ics")?.addEventListener("click", () => descargarICS(c));
+  $("#btn-preguntar").addEventListener("click", () => preguntar(c));
+  $("#btn-hecha").addEventListener("click", async () => { c.hecha = !c.hecha; await db.guardar(c); abrirCarta(c); });
+  $("#btn-borrar").addEventListener("click", async () => {
+    if (!confirm("¿Borrar esta carta? No se puede deshacer.")) return;
+    await db.borrar(c.id); toast("Carta borrada"); ver("v-cartas");
+  });
+  ver("v-detalle");
+}
+$("#btn-volver").addEventListener("click", () => ver("v-cartas"));
+
+async function preguntar(c) {
+  const pregunta = $("#pregunta").value.trim();
+  if (!pregunta) return;
+  const btn = $("#btn-preguntar");
+  btn.disabled = true; btn.textContent = "Pensando…";
+  try {
+    const r = await fetch("/api/explicar", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ modo: "preguntar", idioma: c.idioma, pregunta, carta: c.resultado }),
+    });
+    const res = await r.json();
+    if (!r.ok) throw new Error(res.error);
+    $("#respuesta").innerHTML = `<div class="respuesta"><b>${esc(pregunta)}</b>\n${esc(res.respuesta)}</div>` + $("#respuesta").innerHTML;
+    $("#pregunta").value = "";
+  } catch (e) { toast(e.message || "No he podido responder"); }
+  finally { btn.disabled = false; btn.textContent = "Preguntar"; }
+}
+
+// ---------- Calendario (.ics) ----------
+function descargarICS(c) {
+  const r = c.resultado;
+  const f = r.fecha_limite.replace(/-/g, "");
+  const sig = new Date(r.fecha_limite + "T00:00:00"); sig.setDate(sig.getDate() + 1);
+  const fin = sig.toISOString().slice(0, 10).replace(/-/g, "");
+  const limpia = (s) => String(s || "").replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carta Clara//ES", "BEGIN:VEVENT",
+    `UID:${c.id}@cartaclara`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${f}`, `DTEND;VALUE=DATE:${fin}`,
+    `SUMMARY:${limpia("📄 " + (r.titulo || "Plazo de carta"))}`,
+    `DESCRIPTION:${limpia([r.que_es_la_fecha, r.importe && "Importe: " + r.importe, r.referencia && "Ref.: " + r.referencia, ...(r.pasos || [])].filter(Boolean).join("\n"))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Plazo de carta", `TRIGGER:-P${ajustes.aviso}D`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "plazo-carta-clara.ics"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- Listas ----------
+function itemHTML(c) {
+  const r = c.resultado || {};
+  const d = diasHasta(r.fecha_limite);
+  const ico = (CATEGORIAS[r.categoria] || CATEGORIAS.otros).split(" ")[0];
+  return `<button class="item ${c.hecha ? "hecha" : ""}" data-id="${c.id}">
+    <span class="ico">${ico}</span>
+    <span><span class="t">${esc(r.titulo || "Carta")}</span><br><span class="s">${esc(r.remitente || "")}</span></span>
+    <span class="der">${c.hecha ? "✔️ Resuelta" : r.fecha_limite ? `<span class="badge u-${d <= 3 ? "alta" : d <= 10 ? "media" : "baja"}">${esc(textoDias(d))}</span>` : ""}${r.importe ? `<br>${esc(r.importe)}` : ""}</span>
+  </button>`;
+}
+function conectarItems(cont, cartas) {
+  cont.querySelectorAll(".item").forEach((b) => b.addEventListener("click", () => abrirCarta(cartas.find((c) => c.id === b.dataset.id))));
+}
+
+async function pintarPlazos() {
+  const cartas = (await db.todas()).filter((c) => !c.hecha && c.resultado?.fecha_limite)
+    .sort((a, b) => a.resultado.fecha_limite.localeCompare(b.resultado.fecha_limite));
+  const cont = $("#lista-plazos");
+  cont.innerHTML = cartas.length ? cartas.slice(0, 5).map(itemHTML).join("")
+    : `<div class="vacio">No tienes plazos pendientes. 🙌<br>Cuando escanees una carta con fecha límite aparecerá aquí.</div>`;
+  conectarItems(cont, cartas);
+}
+
+let filtro = "todas";
+async function pintarCartas() {
+  const todas = (await db.todas()).sort((a, b) => b.creada.localeCompare(a.creada));
+  const usadas = [...new Set(todas.map((c) => c.resultado?.categoria || "otros"))];
+  $("#filtros").innerHTML = [["todas", "Todas"], ["pendientes", "Pendientes"], ...usadas.map((k) => [k, CATEGORIAS[k] || k])]
+    .map(([k, t]) => `<button class="chip ${filtro === k ? "on" : ""}" data-f="${k}">${esc(t)}</button>`).join("");
+  $("#filtros").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { filtro = b.dataset.f; pintarCartas(); }));
+
+  const q = $("#buscar").value.trim().toLowerCase();
+  const lista = todas.filter((c) => {
+    const r = c.resultado || {};
+    if (filtro === "pendientes" && c.hecha) return false;
+    if (!["todas", "pendientes"].includes(filtro) && (r.categoria || "otros") !== filtro) return false;
+    return !q || [r.titulo, r.remitente, r.referencia, r.resumen].join(" ").toLowerCase().includes(q);
+  });
+  const cont = $("#lista-cartas");
+  cont.innerHTML = lista.length ? lista.map(itemHTML).join("") : `<div class="vacio">${todas.length ? "No hay cartas con ese filtro." : "Aún no has guardado ninguna carta."}</div>`;
+  conectarItems(cont, lista);
+}
+$("#buscar").addEventListener("input", pintarCartas);
+
+// ---------- Ajustes ----------
+function rellenarIdiomas(sel) {
+  sel.innerHTML = Object.entries(IDIOMAS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  sel.value = ajustes.idioma;
+}
+rellenarIdiomas($("#sel-idioma"));
+rellenarIdiomas($("#sel-idioma-carta"));
+$("#sel-idioma").addEventListener("change", (e) => { ajustes.idioma = e.target.value; $("#sel-idioma-carta").value = e.target.value; toast("Idioma guardado"); });
+$("#sel-aviso").value = String(ajustes.aviso);
+$("#sel-aviso").addEventListener("change", (e) => { ajustes.aviso = e.target.value; toast("Guardado"); });
+
+$("#btn-notif").addEventListener("click", async () => {
+  if (!("Notification" in window)) return toast("Tu navegador no permite avisos");
+  const p = await Notification.requestPermission();
+  toast(p === "granted" ? "Avisos activados 🔔" : "No se han activado los avisos");
+  if (p === "granted") revisarAvisos();
+});
+
+$("#btn-exportar").addEventListener("click", async () => {
+  const datos = JSON.stringify({ app: "carta-clara", version: 1, cartas: await db.todas() });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([datos], { type: "application/json" }));
+  a.download = `carta-clara-copia-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+});
+$("#in-importar").addEventListener("change", async (e) => {
+  try {
+    const datos = JSON.parse(await e.target.files[0].text());
+    for (const c of datos.cartas || []) if (c.id && c.resultado) await db.guardar(c);
+    toast(`${(datos.cartas || []).length} cartas importadas`);
+  } catch { toast("Ese archivo no es una copia válida"); }
+  e.target.value = "";
+});
+$("#btn-borrar-todo").addEventListener("click", async () => {
+  if (!confirm("¿Borrar TODAS las cartas de este dispositivo? No se puede deshacer.")) return;
+  await db.vaciar(); toast("Todo borrado");
+});
+
+// ---------- Avisos al abrir la app ----------
+async function revisarAvisos() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const hoy = new Date().toISOString().slice(0, 10);
+  const avisadas = JSON.parse(localStorage.getItem("cc_avisadas") || "{}");
+  for (const c of await db.todas()) {
+    const d = diasHasta(c.resultado?.fecha_limite);
+    if (c.hecha || d === null || d < 0 || d > ajustes.aviso || avisadas[c.id] === hoy) continue;
+    const reg = await navigator.serviceWorker?.getRegistration();
+    const opts = { body: `${textoDias(d)} · ${c.resultado.que_es_la_fecha || ""}`, icon: "icon.svg", tag: c.id };
+    reg ? reg.showNotification(c.resultado.titulo, opts) : new Notification(c.resultado.titulo, opts);
+    avisadas[c.id] = hoy;
+  }
+  localStorage.setItem("cc_avisadas", JSON.stringify(avisadas));
+}
+
+// ---------- Inicio ----------
+try { navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
+pintarPlazos();
+revisarAvisos();
+
+</script>
+</body>
+</html>

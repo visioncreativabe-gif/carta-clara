@@ -4,6 +4,13 @@
 
 Cartas del banco, del ayuntamiento, de Hacienda, del seguro, del colegio, multas o facturas: llegan en lenguaje complicado, a veces en otro idioma, y con plazos que se olvidan. Carta Clara las explica en palabras sencillas y te avisa antes de que venzan.
 
+<p align="center">
+  <img src="docs/inicio.png" width="200" alt="Pantalla de inicio">
+  <img src="docs/explicacion.png" width="200" alt="Carta explicada">
+  <img src="docs/multa.png" width="200" alt="Multa con plazo">
+  <img src="docs/estafa.png" width="200" alt="Aviso de estafa">
+</p>
+
 ## Qué hace
 
 - 📷 **Foto o PDF:** hasta 6 páginas por carta.
@@ -18,12 +25,23 @@ Cartas del banco, del ayuntamiento, de Hacienda, del seguro, del colegio, multas
 - 🔒 **Privacidad:** las cartas se guardan solo en el móvil. Hay copia de seguridad exportable.
 - 📲 **Se instala como app** (PWA) en Android e iPhone, sin pasar por las tiendas.
 
+## Vista previa (modo demostración)
+
+`preview/index.html` es la app en un solo archivo con 4 cartas de ejemplo (factura en neerlandés, excursión del colegio en francés, multa de tráfico y una estafa), para enseñarla sin clave de API. Se genera con:
+
+```bash
+node scripts/build-preview.mjs
+```
+
 ## Estructura
 
 ```
 public/          → la app (HTML, CSS, JS, manifest y service worker)
 api/explicar.js  → función del servidor que lee la carta con IA (Claude)
 server.js        → servidor para probarla en local
+scripts/         → generador de la vista previa
+preview/         → vista previa en un solo archivo
+docs/            → capturas
 ```
 
 ## Probar en tu ordenador

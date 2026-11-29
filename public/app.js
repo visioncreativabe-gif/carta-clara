@@ -40,10 +40,18 @@ const db = {
       t.onerror = () => mal(t.error);
     });
   },
-  todas() { return this.tx("readonly", (s) => s.getAll()); },
-  guardar(c) { return this.tx("readwrite", (s) => s.put(c)); },
-  borrar(id) { return this.tx("readwrite", (s) => s.delete(id)); },
-  vaciar() { return this.tx("readwrite", (s) => s.clear()); },
+  // Si el navegador bloquea IndexedDB (modo privado, visores incrustados), se guarda en memoria.
+  _mem: null,
+  async usar(fnIdb, fnMem) {
+    if (!this._mem) {
+      try { return await fnIdb(); } catch { this._mem = new Map(); }
+    }
+    return fnMem(this._mem);
+  },
+  todas() { return this.usar(() => this.tx("readonly", (s) => s.getAll()), (m) => [...m.values()]); },
+  guardar(c) { return this.usar(() => this.tx("readwrite", (s) => s.put(c)), (m) => m.set(c.id, c)); },
+  borrar(id) { return this.usar(() => this.tx("readwrite", (s) => s.delete(id)), (m) => m.delete(id)); },
+  vaciar() { return this.usar(() => this.tx("readwrite", (s) => s.clear()), (m) => m.clear()); },
 };
 
 // ---------- Utilidades ----------
@@ -383,6 +391,6 @@ async function revisarAvisos() {
 }
 
 // ---------- Inicio ----------
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+try { navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
 pintarPlazos();
 revisarAvisos();
