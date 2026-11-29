@@ -102,7 +102,7 @@ npx eas-cli@latest login
 npx eas-cli@latest build --platform ios --profile production
 ```
 
-El asistente te pide iniciar sesión con tu cuenta de Apple y crea los certificados. A partir de ahí, GitHub ya puede compilar iOS solo. Para publicar: `npx eas-cli@latest submit --platform ios`.
+El asistente te pide iniciar sesión con tu cuenta de Apple y crea los certificados. A partir de ahí, en expo.dev → **Workflows** → **iPhone (TestFlight)** → **Run** la app se compila y se sube sola a **TestFlight**. Desde la app TestFlight la instalas en tu iPhone.
 
 ### Probar en el móvil mientras desarrollas
 

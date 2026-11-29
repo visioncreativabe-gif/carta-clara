@@ -1,0 +1,23 @@
+# Compila la app para iPhone y la sube a TestFlight, para instalarla en tu iPhone.
+# Se lanza a mano: expo.dev → proyecto → Workflows → "iPhone (TestFlight)" → Run.
+# Requisitos (una sola vez): cuenta de Apple Developer activa y los certificados
+# creados con `npx eas-cli@latest build --platform ios --profile production` (ver README).
+name: iPhone (TestFlight)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_ios:
+    name: Compilar para iPhone
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  testflight_ios:
+    name: Subir a TestFlight
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
