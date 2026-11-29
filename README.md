@@ -39,6 +39,8 @@ node scripts/build-preview.mjs
 public/          → la app (HTML, CSS, JS, manifest y service worker)
 api/explicar.js  → función del servidor que lee la carta con IA (Claude)
 server.js        → servidor para probarla en local
+mobile/          → app nativa para iPhone y Android (Expo)
+.github/         → compilación automática con Expo desde GitHub
 scripts/         → generador de la vista previa
 preview/         → vista previa en un solo archivo
 docs/            → capturas
@@ -60,12 +62,58 @@ Sin clave funciona en **modo demostración** con una carta de ejemplo.
 3. En **Environment Variables** añade `ANTHROPIC_API_KEY` con tu clave de [console.anthropic.com](https://console.anthropic.com).
 4. Pulsa **Deploy**. En un minuto tendrás la app en una dirección como `carta-clara.vercel.app`.
 
+## App para iPhone y Android (Expo)
+
+La carpeta `mobile/` es la app nativa, hecha con Expo SDK 58. Lleva Carta Clara dentro y le añade:
+
+- 🔔 **Avisos de plazos** aunque la app esté cerrada: X días antes y el mismo día, a las 9:00.
+- 📤 **Menú de compartir** para el calendario (.ics) y la copia de seguridad.
+- ↩️ **Botón atrás de Android** que navega dentro de la app.
+- 📷 **Cámara y galería** con sus permisos en español.
+- 📴 **Modo demostración** con las 4 cartas de ejemplo si todavía no hay servidor o no hay conexión.
+
+Cuando la web esté publicada en Vercel, pon su dirección en `mobile/app.json` → `"extra": { "appUrl": "https://tu-app.vercel.app" }`.
+
+### Compilar desde GitHub (sin instalar nada)
+
+1. Crea una cuenta gratis en [expo.dev](https://expo.dev).
+2. En expo.dev ve a **Account settings → Access tokens → Create token** y copia el token.
+3. En este repositorio de GitHub ve a **Settings → Secrets and variables → Actions → New repository secret**. Nombre: `EXPO_TOKEN`. Valor: el token.
+4. Ve a **Actions → Compilar app (Expo) → Run workflow** y elige la plataforma y el perfil:
+   - `android` + `preview` → un **APK** para instalar directamente en cualquier Android.
+   - `production` → los archivos para subir a Google Play o a la App Store.
+5. Sigue la compilación en expo.dev, en tu proyecto, apartado **Builds**. Al terminar tendrás el enlace de descarga o un código QR.
+
+### iPhone
+
+Apple exige una cuenta de **Apple Developer** (99 $/año) para instalar apps en iPhone y publicarlas. La primera vez hay que crear los certificados desde un ordenador (vale Windows, Mac o Linux):
+
+```bash
+cd mobile
+npm install
+npx eas-cli@latest login
+npx eas-cli@latest build --platform ios --profile production
+```
+
+El asistente te pide iniciar sesión con tu cuenta de Apple y crea los certificados. A partir de ahí, GitHub ya puede compilar iOS solo. Para publicar: `npx eas-cli@latest submit --platform ios`.
+
+### Probar en el móvil mientras desarrollas
+
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
+Escanea el QR con la app **Expo Go**.
+
 ## Próximos pasos
 
-- [ ] Avisos push reales, aunque la app esté cerrada.
+- [x] App nativa para iPhone y Android con avisos de plazos.
+- [ ] Publicar la web en Vercel y poner su dirección en la app.
 - [ ] Límite de cartas gratis al mes y versión Pro con pago único.
 - [ ] Compartir una carta con un familiar ("ayuda a mamá con esta carta").
-- [ ] Iconos PNG para las tiendas y versión en Google Play.
+- [ ] Publicar en Google Play y en la App Store.
 - [ ] Interfaz traducida a más idiomas.
 
 ---

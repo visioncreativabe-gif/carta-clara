@@ -34,3 +34,10 @@ let salida = html
 await mkdir(new URL("../preview/", import.meta.url), { recursive: true });
 await writeFile(new URL("../preview/index.html", import.meta.url), salida);
 console.log(`preview/index.html generado (${(salida.length / 1024).toFixed(0)} KB)`);
+
+// La app móvil lleva esta misma demo dentro, para funcionar sin servidor.
+await writeFile(
+  new URL("../mobile/demo-html.ts", import.meta.url),
+  `// Generado por scripts/build-preview.mjs. No editar a mano.\nexport const DEMO_HTML: string = ${JSON.stringify(salida)};\n`
+);
+console.log("mobile/demo-html.ts generado");

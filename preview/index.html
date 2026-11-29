@@ -415,6 +415,9 @@ const CATEGORIAS = {
 const URGENCIA = { alta: "Urgente", media: "Importante", baja: "Poco urgente", ninguna: "Solo informativa" };
 
 const $ = (s) => document.querySelector(s);
+// Si la app corre dentro de la app nativa (Expo), usamos sus funciones: avisos, compartir, botón atrás.
+const nativo = () => window.ReactNativeWebView;
+const enviarNativo = (msg) => nativo()?.postMessage(JSON.stringify(msg));
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- Ajustes ----------
@@ -455,9 +458,9 @@ const db = {
     return fnMem(this._mem);
   },
   todas() { return this.usar(() => this.tx("readonly", (s) => s.getAll()), (m) => [...m.values()]); },
-  guardar(c) { return this.usar(() => this.tx("readwrite", (s) => s.put(c)), (m) => m.set(c.id, c)); },
-  borrar(id) { return this.usar(() => this.tx("readwrite", (s) => s.delete(id)), (m) => m.delete(id)); },
-  vaciar() { return this.usar(() => this.tx("readwrite", (s) => s.clear()), (m) => m.clear()); },
+  guardar(c) { return this.usar(() => this.tx("readwrite", (s) => s.put(c)), (m) => m.set(c.id, c)).finally(sincronizarAvisos); },
+  borrar(id) { return this.usar(() => this.tx("readwrite", (s) => s.delete(id)), (m) => m.delete(id)).finally(sincronizarAvisos); },
+  vaciar() { return this.usar(() => this.tx("readwrite", (s) => s.clear()), (m) => m.clear()).finally(sincronizarAvisos); },
 };
 
 // ---------- Utilidades ----------
@@ -692,9 +695,15 @@ function descargarICS(c) {
     "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Plazo de carta", `TRIGGER:-P${ajustes.aviso}D`, "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
+  guardarArchivo("plazo-carta-clara.ics", "text/calendar", ics);
+}
+
+// Descarga en el navegador; en la app nativa abre el menú de compartir.
+function guardarArchivo(nombre, mime, texto) {
+  if (nativo()) return enviarNativo({ tipo: "compartir", nombre, mime, texto });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "plazo-carta-clara.ics"; a.click();
+  a.href = URL.createObjectURL(new Blob([texto], { type: mime }));
+  a.download = nombre; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -752,9 +761,10 @@ rellenarIdiomas($("#sel-idioma"));
 rellenarIdiomas($("#sel-idioma-carta"));
 $("#sel-idioma").addEventListener("change", (e) => { ajustes.idioma = e.target.value; $("#sel-idioma-carta").value = e.target.value; toast("Idioma guardado"); });
 $("#sel-aviso").value = String(ajustes.aviso);
-$("#sel-aviso").addEventListener("change", (e) => { ajustes.aviso = e.target.value; toast("Guardado"); });
+$("#sel-aviso").addEventListener("change", (e) => { ajustes.aviso = e.target.value; toast("Guardado"); sincronizarAvisos(); });
 
 $("#btn-notif").addEventListener("click", async () => {
+  if (nativo()) { enviarNativo({ tipo: "permiso" }); return sincronizarAvisos(); }
   if (!("Notification" in window)) return toast("Tu navegador no permite avisos");
   const p = await Notification.requestPermission();
   toast(p === "granted" ? "Avisos activados 🔔" : "No se han activado los avisos");
@@ -763,9 +773,7 @@ $("#btn-notif").addEventListener("click", async () => {
 
 $("#btn-exportar").addEventListener("click", async () => {
   const datos = JSON.stringify({ app: "carta-clara", version: 1, cartas: await db.todas() });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([datos], { type: "application/json" }));
-  a.download = `carta-clara-copia-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  guardarArchivo(`carta-clara-copia-${new Date().toISOString().slice(0, 10)}.json`, "application/json", datos);
 });
 $("#in-importar").addEventListener("change", async (e) => {
   try {
@@ -781,7 +789,26 @@ $("#btn-borrar-todo").addEventListener("click", async () => {
 });
 
 // ---------- Avisos al abrir la app ----------
+// En la app nativa, el móvil programa los avisos aunque la app esté cerrada.
+async function sincronizarAvisos() {
+  if (!nativo()) return;
+  const cartas = (await db.todas())
+    .filter((c) => !c.hecha && c.resultado?.fecha_limite && diasHasta(c.resultado.fecha_limite) >= 0)
+    .map((c) => ({ id: c.id, titulo: c.resultado.titulo, fecha: c.resultado.fecha_limite, que: c.resultado.que_es_la_fecha || "" }));
+  enviarNativo({ tipo: "avisos", diasAntes: ajustes.aviso, cartas });
+}
+
+// Botón «atrás» de Android: vuelve a la pantalla anterior o sale de la app.
+window.ccAtras = () => {
+  const visible = [...document.querySelectorAll(".view")].find((v) => !v.hidden)?.id;
+  if (visible === "v-detalle") return ver("v-cartas");
+  if (visible === "v-previa") { paginas = []; return ver("v-inicio"); }
+  if (visible && visible !== "v-inicio" && visible !== "v-cargando") return ver("v-inicio");
+  if (visible === "v-inicio") enviarNativo({ tipo: "salir" });
+};
+
 async function revisarAvisos() {
+  if (nativo()) return sincronizarAvisos();
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const hoy = new Date().toISOString().slice(0, 10);
   const avisadas = JSON.parse(localStorage.getItem("cc_avisadas") || "{}");

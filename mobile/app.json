@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Carta Clara",
+    "slug": "carta-clara",
+    "scheme": "cartaclara",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1d3557",
+    "description": "Haz una foto a una carta y entiende qué es, qué tienes que hacer y para cuándo.",
+    "ios": {
+      "bundleIdentifier": "be.visioncreativa.cartaclara",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Carta Clara usa la cámara para hacer fotos a tus cartas y explicártelas.",
+        "NSPhotoLibraryUsageDescription": "Carta Clara accede a tus fotos para que elijas la carta que quieres entender.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "be.visioncreativa.cartaclara",
+      "adaptiveIcon": {
+        "backgroundColor": "#1d3557",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1d3557",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "dark": { "backgroundColor": "#12161c", "image": "./assets/splash-icon.png" }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1d3557"
+        }
+      ],
+      "expo-sharing"
+    ],
+    "extra": {
+      "appUrl": ""
+    }
+  }
+}
