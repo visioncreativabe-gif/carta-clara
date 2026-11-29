@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carta Clara · Entiende cualquier carta en segundos</title>
+  <meta name="description" content="Haz una foto a una carta del banco, del ayuntamiento, del seguro o del colegio y Carta Clara te explica en palabras sencillas qué es, qué tienes que hacer y la fecha límite. Te avisa antes de que venza.">
+  <meta name="theme-color" content="#1d3557">
+  <meta property="og:title" content="Carta Clara · Entiende cualquier carta en segundos">
+  <meta property="og:description" content="Foto de la carta → qué es, qué hacer y para cuándo. En tu idioma.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Carta Clara</span></div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="v-inicio" class="view">
+      <div class="hero">
+        <h1>¿Te ha llegado una carta?</h1>
+        <p>Hazle una foto y te explico qué es, qué tienes que hacer y para cuándo. En tu idioma.</p>
+        <label class="btn big primary">
+          <input id="in-camara" type="file" accept="image/*" capture="environment" hidden>
+          📷 Hacer foto
+        </label>
+        <label class="btn big">
+          <input id="in-archivo" type="file" accept="image/*,application/pdf" multiple hidden>
+          📄 Subir foto o PDF
+        </label>
+      </div>
+      <h2 class="sec">Próximos plazos</h2>
+      <div id="lista-plazos" class="lista"></div>
+    </section>
+
+    <!-- VISTA PREVIA -->
+    <section id="v-previa" class="view" hidden>
+      <h2>Revisa las páginas</h2>
+      <p class="muted">Que se lea bien el texto. Puedes añadir más páginas de la misma carta.</p>
+      <div id="miniaturas" class="miniaturas"></div>
+      <label class="btn">
+        <input id="in-mas" type="file" accept="image/*,application/pdf" capture="environment" hidden>
+        ➕ Añadir página
+      </label>
+      <label class="campo">Explícamela en
+        <select id="sel-idioma-carta"></select>
+      </label>
+      <div class="fila">
+        <button id="btn-cancelar" class="btn">Cancelar</button>
+        <button id="btn-explicar" class="btn primary">✨ Explicar carta</button>
+      </div>
+    </section>
+
+    <!-- CARGANDO -->
+    <section id="v-cargando" class="view centro" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="txt-cargando">Leyendo tu carta…</p>
+    </section>
+
+    <!-- DETALLE -->
+    <section id="v-detalle" class="view" hidden>
+      <button id="btn-volver" class="link">← Volver</button>
+      <div id="detalle"></div>
+    </section>
+
+    <!-- MIS CARTAS -->
+    <section id="v-cartas" class="view" hidden>
+      <h2>Mis cartas</h2>
+      <input id="buscar" type="search" placeholder="Buscar por nombre, remitente o referencia…" aria-label="Buscar cartas">
+      <div id="filtros" class="chips"></div>
+      <div id="lista-cartas" class="lista"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="v-ajustes" class="view" hidden>
+      <h2>Ajustes</h2>
+      <label class="campo">Idioma de las explicaciones
+        <select id="sel-idioma"></select>
+      </label>
+      <label class="campo">Avisarme antes del plazo
+        <select id="sel-aviso">
+          <option value="1">1 día antes</option>
+          <option value="3">3 días antes</option>
+          <option value="7">7 días antes</option>
+        </select>
+      </label>
+      <button id="btn-notif" class="btn">🔔 Activar avisos</button>
+      <hr>
+      <button id="btn-exportar" class="btn">⬇️ Exportar copia de seguridad</button>
+      <label class="btn">
+        <input id="in-importar" type="file" accept="application/json" hidden>
+        ⬆️ Importar copia
+      </label>
+      <button id="btn-borrar-todo" class="btn peligro">🗑️ Borrar todas las cartas</button>
+      <div class="privacidad">
+        <h3>Tu privacidad</h3>
+        <p>Tus cartas se guardan solo en este dispositivo. Para explicarlas, la imagen se envía de forma segura a nuestro servicio de IA, se procesa y no se guarda allí.</p>
+        <p class="muted">Carta Clara te ayuda a entender documentos, pero no sustituye a un abogado, gestor o asesor.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navegación">
+    <button data-v="v-inicio" class="activa">🏠<span>Inicio</span></button>
+    <button data-v="v-cartas">🗂️<span>Mis cartas</span></button>
+    <button data-v="v-ajustes">⚙️<span>Ajustes</span></button>
+  </nav>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

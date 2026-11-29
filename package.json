@@ -1,0 +1,11 @@
+{
+  "name": "carta-clara",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Haz una foto a una carta y entiende qué es, qué hacer y para cuándo.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}

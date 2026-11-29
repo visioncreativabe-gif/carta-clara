@@ -1,0 +1,13 @@
+{
+  "name": "Carta Clara",
+  "short_name": "Carta Clara",
+  "description": "Entiende cualquier carta en segundos: qué es, qué hacer y para cuándo.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1d3557",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
